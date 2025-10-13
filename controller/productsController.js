@@ -1,5 +1,5 @@
 import { productsService } from "../service/productsService.js";
-//import { validationResult } from "express-validator";
+import { validationResult } from "express-validator";
 
 //responsable de quitar las variables de la peticion y preparar la salida
 const ps = new productsService();
@@ -62,8 +62,8 @@ export const getAllProductsPaginado = async (req, res) => {
 
 export const getAllProductsFiltrado = async (req, res) => {
   try {
-    const {name, pmin,pmax} = req.query
-    const productos = await ps.getAllFiltrado(name,pmin,pmax);
+    const {name, pmin,pmax,sortby,order} = req.query
+    const productos = await ps.getAllFiltrado(name,pmin,pmax,sortby,order);
     res.status(200).json({
       mensage: "Success",
       code: 200,
@@ -111,14 +111,14 @@ export const createOneProduct = async (req, res) => {
 export const updateOneProduct = async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, price, desciption, image, category, rate, count, stock } =
+    const { title, price, description, image, category, rate, count, stock } =
       req.body;
 
     const productoActualizado = await ps.update(
       id,
       title,
       price,
-      desciption,
+      description,
       image,
       category,
       rate,
